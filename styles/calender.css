@@ -1,0 +1,139 @@
+:root {
+    --base-clr: hsl(233, 21%, 8%);
+    --line-clr: #42434a;
+    --hover-clr: #222533;
+    --text-clr: #e6e6ef;
+    --accent-clr: #5e63ff;
+    --secondary-text-clr: #b0b3c1;
+  }
+  body {
+    background-color: #f5f5f5; /* Light background */
+    color: var(--text-clr);
+}
+
+.calendar-container {
+    width: 80%;
+    margin: 50px auto;
+    background-color: var(--hover-clr);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border: 1px solid var(--line-clr);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: var(--accent-clr);
+    color: var(--text-clr);
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--line-clr);
+}
+
+#monthYear {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-clr);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.calendar-grid div {
+    padding: 20px;
+    text-align: center;
+    background-color: var(--base-clr);
+    border-radius: 5px;
+    border: 1px solid var(--line-clr);
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: var(--text-clr);
+}
+
+.calendar-grid div:hover {
+    background-color: var(--hover-clr);
+}
+
+.goal {
+    display: block;
+    margin-top: 10px;
+    background-color: var(--line-clr);
+    padding: 5px;
+    border-radius: 3px;
+    font-size: 0.9rem;
+    color: var(--secondary-text-clr);
+}
+
+/* Cooling effect */
+.calendar-grid div.cool-day {
+    background-color: #3c4a7a;
+    color: var(--accent-clr);
+}
+
+.calendar-grid div.cool-day:hover {
+    background-color: #5864a8;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(12, 12, 12, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--hover-clr);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+    color: var(--text-clr);
+    border: 1px solid var(--line-clr);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid var(--line-clr);
+    border-radius: 5px;
+    background-color: var(--base-clr);
+    color: var(--text-clr);
+}
+
+button#saveGoal {
+    background-color: var(--accent-clr);
+    margin-top: 10px;
+}
+
+button#closeModal {
+    background-color: #f44336;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .cal-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }

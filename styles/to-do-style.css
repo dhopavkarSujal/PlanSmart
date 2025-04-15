@@ -1,0 +1,145 @@
+:root {
+  --base-clr: hsl(233, 21%, 8%);
+  --line-clr: #42434a;
+  --hover-clr: #222533;
+  --text-clr: #e6e6ef;
+  --accent-clr: #5e63ff;
+  --secondary-text-clr: #b0b3c1;
+}
+
+.todo {
+  background: var(--base-clr);
+  border-radius: 1rem;
+  height: 60%;
+  width: 100vh;
+  box-shadow: 0 0.5rem 1rem rgba(0, 23, 71, 0.15);
+  font-size: 1rem;
+  color: var(--text-clr);
+  margin: 2rem auto;
+  padding: 10px;
+}
+
+.todo h2 {
+  font-size: 2rem;
+  text-align: center;
+  color: var(--accent-clr);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.input-to {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.input-field {
+  padding: 1rem 0.8rem;
+  font-size: 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--line-clr);
+  flex: 1 1 60%;
+  background-color: #1c1e26;
+  color: var(--text-clr);
+}
+
+.input-field::placeholder {
+  color: var(--secondary-text-clr);
+}
+
+.btn {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.8rem;
+  background-color: var(--accent-clr);
+  color: white;
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+ul.scroll {
+  max-height: 10rem;
+  overflow-y: auto;
+  padding-left: 1.2rem;
+  margin: 0 0 0.5rem;
+  list-style-type: none;
+}
+
+li {
+  font-size: 1rem;
+  padding: 0.4rem 0;
+  color: var(--text-clr);
+}
+
+li::marker {
+  font-weight: bold;
+  color: var(--accent-clr);
+}
+
+#todoList p {
+  margin: 0;
+  display: inline;
+}
+
+input[type="checkbox"] {
+  margin-right: 0.5rem;
+  accent-color: var(--accent-clr);
+}
+
+.counter {
+  margin: 0.5rem 0;
+  border: 1px solid var(--line-clr);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  background-color: var(--hover-clr);
+}
+
+.counter-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--secondary-text-clr);
+  font-size: 0.8rem;
+}
+
+.counter-container button {
+  background: none;
+  border: none;
+  color: var(--accent-clr);
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.8rem;
+}
+@media (man-width: 800px) {
+  .todo {
+    width: 100dvh;
+    height: 100dvh;
+    padding: 1rem;
+    }
+  
+    .todo h2 {
+      font-size: 1.5rem;
+    }
+  
+    .input-to {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  
+    .input-field {
+      flex: none;
+      width: 100vh;
+    }
+  
+    .btn {
+      width: 100vh;
+    }
+  
+    .counter-container {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
