@@ -1,3 +1,15 @@
+/* Headings and section titles */
+.container h2 {
+  color: var(--accent-clr);
+  margin-bottom: 0.5em;
+}
+
+/* Paragraphs - main content text */
+.container p {
+  color: var(--secondary-text-clr);
+  line-height: 1.6;
+  font-size: 1rem;
+}
 section.container {
     display: flex;
     flex-wrap: wrap;
