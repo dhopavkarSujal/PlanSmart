@@ -1,19 +1,59 @@
+# =========================
 # Dependencies
+# =========================
 node_modules/
+**/node_modules/
+.pnp
+.pnp.js
 
-# Environment variables & secrets (CRITICAL for Firebase)
+# =========================
+# Environment & Secrets
+# (Never commit Neon DATABASE_URL or JWT secrets)
+# =========================
 .env
-.env.local
-.env*.local
-*serviceAccount*.json
-*firebase-adminsdk*.json
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
-# Next.js build output
+# =========================
+# Next.js / Frontend Build
+# =========================
 .next/
+**/.next/
 out/
+**/out/
 build/
+**/build/
+dist/
+**/dist/
+.vercel/
+**/.vercel/
+*.tsbuildinfo
+next-env.d.ts
 
-# Logs & OS files
+# =========================
+# Testing & Coverage
+# =========================
+coverage/
+**/coverage/
+
+# =========================
+# Logs & Debug
+# =========================
+*.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# OS & Editor Files
+# =========================
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
