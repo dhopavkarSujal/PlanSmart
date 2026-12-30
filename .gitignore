@@ -5,7 +5,7 @@ node_modules/
 **/node_modules/
 .pnp
 .pnp.js
-
+.idea
 # =========================
 # Environment & Secrets
 # (Never commit Neon DATABASE_URL or JWT secrets)

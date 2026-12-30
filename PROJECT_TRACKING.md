@@ -1,21 +1,26 @@
-# PlanSmart
+# PlanSmart — Project Tracking 📌
 
-A full-stack progress and task tracking web application built with **Next.js (React)**, **Node.js / Express**, and **Firebase**.
-
----
-
-## Tech Stack
-
-- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
-- **Backend:** Node.js, Express (ES Modules)
-- **Database & Auth:** Firebase (Cloud Firestore & Firebase Authentication)
+> Daily progress tracker aligned with your **Google Keep (`PlanSmart — 10-Day Complete Roadmap`)** checklist.  
+> **Schedule:** 2 hours / day · 10 Days total
 
 ---
 
-## Project Structure
+## 🏆 Phase 1: Setup & Architecture (Days 1–3)
 
-```text
-PlanSmart/
-├── frontend/   # Next.js web application
-├── backend/    # Node.js + Express REST API
-└── README.md
+#### Day 1 (2h) — Root Docs & Repo Setup
+- [x] Clean boilerplate files (remove unused SVGs in `frontend/public/` and `frontend/AGENTS.md`)
+- [x] Set up monorepo folders (`frontend/`, `backend/`) and root `.gitignore`
+- [x] Add root `README.md`, `PROJECT_DETAILS.md`, and `PROJECT_TRACKING.md`
+
+#### Day 2 (2h) — App Setup & Dependencies
+- [x] Initialize Next.js frontend (App Router, TypeScript, Tailwind CSS) & move pages into `src/app/`
+- [x] Initialize Express backend skeleton (`src/server.js`, `config/`, `middleware/`, `routes/`, `controllers/`)
+- [x] Install dependencies (`express`, `cors`, `dotenv`, `zod`, `@prisma/client`, `@clerk/express`, `prisma`, `nodemon`)
+---
+
+## 📝 Daily Log & Notes
+
+| Date | Day | Completed | Next Step / Blockers |
+| :--- | :--- | :--- | :--- |
+| 2026-12-29 | Day 1 | Created root documentation files & folder structure | Start Day 2 setup |
+| 2026-12-30 | Day 2 | Installed Next.js frontend, Express backend skeleton, and core dependencies (`express`, `cors`, `dotenv`, `zod`, `@prisma/client`, `@clerk/express`, `prisma`, `nodemon`) | Ready for Day 3 Neon PostgreSQL + Prisma setup |
