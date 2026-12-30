@@ -49,7 +49,7 @@ Make sure you have installed:
 
 Clone the repository:
 ```bash
-git clone https://github.com/your-username/plansmart.git
+git clone [https://github.com/dhopavkarSujal/plansmart.git](https://github.com/dhopavkarSujal/plansmart.git)
 cd plansmart
 ```
 
@@ -96,4 +96,4 @@ cd plansmart
 
 - **Frontend App:** Open `http://localhost:3000` to access the Landing page.
 - **Auth Flow:** Navigate to `/register` or `/login` to test Clerk sign-up and authentication redirects.
-- **Backend Health Check:** Test API connection by calling `GET http://localhost:5000/api/health`.
+- **Backend Health Check:** Test API connection by calling `GET http://localhost:5000/api/plansmart`.
