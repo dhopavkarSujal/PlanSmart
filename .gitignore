@@ -1,59 +1,37 @@
-# =========================
-# Dependencies
-# =========================
+# Dependencies (root, backend, frontend)
 node_modules/
-**/node_modules/
-.pnp
-.pnp.js
-.idea
-# =========================
-# Environment & Secrets
-# (Never commit Neon DATABASE_URL or JWT secrets)
-# =========================
+
+# Environment variables & secrets (keep placeholder templates)
 .env
 .env.*
 !.env.example
-**/.env
-**/.env.*
-!**/.env.example
+!backend/.env.example
+!frontend/.env.example
 
-# =========================
-# Next.js / Frontend Build
-# =========================
+# Next.js / build / deploy output
 .next/
-**/.next/
 out/
-**/out/
 build/
-**/build/
 dist/
-**/dist/
 .vercel/
-**/.vercel/
 *.tsbuildinfo
-next-env.d.ts
 
-# =========================
-# Testing & Coverage
-# =========================
+# Test & coverage output
 coverage/
-**/coverage/
 
-# =========================
-# Logs & Debug
-# =========================
+# Logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# =========================
-# OS & Editor Files
-# =========================
+# OS & Windows/OneDrive clutter
 .DS_Store
 Thumbs.db
+desktop.ini
+*.tmp
+
+# Personal IDE settings
 .vscode/
 .idea/
-*.swp
-*.swo
