@@ -24,3 +24,4 @@
 | :--- | :--- | :--- | :--- |
 | 2026-12-29 | Day 1 | Created root documentation files & folder structure | Start Day 2 setup |
 | 2026-12-30 | Day 2 | Installed Next.js frontend, Express backend skeleton, and core dependencies (`express`, `cors`, `dotenv`, `zod`, `@prisma/client`, `@clerk/express`, `prisma`, `nodemon`) | Ready for Day 3 Neon PostgreSQL + Prisma setup |
+| 2027-01-01 | Day 5 | Implemented Zod schemas for all models, validation middleware, user sync API endpoint (`POST /api/users/sync`), and frontend sync client | Move to Day 6 auth middleware |
