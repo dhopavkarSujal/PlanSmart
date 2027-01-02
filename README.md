@@ -102,11 +102,95 @@ cd plansmart
    DIRECT_URL="postgresql://user:password@ep-floral-haze-br6catv6.c-6.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
    JWT_SECRET="your_custom_jwt_secret_key_here"
    ```
-3. Run Prisma database migrations:
+3. **Prisma Setup, Migration & Client Generation (Step-by-Step)**
+   > Run every Prisma command from inside **`/backend`** (not the project root). If npm warns about blocked install scripts for `prisma` or `@prisma/engines`, run `npm install-scripts approve prisma`, `npm install-scripts approve @prisma/engines`, and `npm rebuild prisma @prisma/engines` first.
+
+   **A. Configure `backend/prisma.config.ts` (Migrations Config)**
+   Ensure only **one** Prisma config file exists (`prisma.config.ts` or `prisma7.config.ts`), pointing migrations to your unpooled `DIRECT_URL`:
+   ```ts
+   import "dotenv/config";
+   import { defineConfig, env } from "prisma/config";
+
+   export default defineConfig({
+     schema: "prisma/schema.prisma",
+     migrations: {
+       path: "prisma/migrations",
+     },
+     datasource: {
+       url: env("DIRECT_URL"),
+     },
+   });
+   ```
+
+   **B. Create or Modify `backend/prisma/schema.prisma`**
+   Keep `datasource db` without a `url` line (Prisma 7 reads it from `prisma.config.ts`) and keep `provider = "prisma-client-js"` for plain JavaScript:
+   ```prisma
+   generator client {
+     provider = "prisma-client-js"
+   }
+
+   datasource db {
+     provider = "postgresql"
+   }
+   ```
+   Edit or add your models (`User`, `Task`, `Note`, `Event`, `InspireItem`) below that header and save the file.
+
+   **C. Format & Validate the Schema (Offline Check)**
    ```bash
-   npx prisma migrate dev --name init
+   npx prisma format
+   npx prisma validate
+   ```
+   Confirm it outputs that `prisma/schema.prisma` is valid before touching Neon.
+
+   **D. Create & Apply the Migration to Neon**
+   - **First-time setup:**
+     ```bash
+     npx prisma migrate dev --name init
+     ```
+   - **After modifying `schema.prisma` later** (use a short descriptive name, and never edit/delete already-applied migration folders):
+     ```bash
+     npx prisma migrate dev --name describe_your_change
+     ```
+   - **Optional (custom SQL):** To inspect or append custom SQL (such as `CHECK` constraints) at the bottom of `migration.sql` before applying, run:
+     ```bash
+     npx prisma migrate dev --create-only --name describe_your_change
+     # Edit the generated prisma/migrations/<timestamp>_.../migration.sql, then apply:
+     npx prisma migrate dev
+     ```
+
+   **E. Generate the Prisma Client (Required Manually in Prisma 7)**
+   Prisma 7 does **not** run `generate` automatically after `migrate dev`, so always run it after creating or modifying the schema:
+   ```bash
    npx prisma generate
    ```
+   This rebuilds `node_modules/@prisma/client` so your Express backend sees every updated model and column.
+
+   **F. Verify Database Sync & Inspect Tables**
+   ```bash
+   npx prisma migrate status
+   npx prisma studio
+   ```
+   - `migrate status` should report **`Database schema is up to date!`** and show your **unpooled** Neon hostname (no `-pooler`).
+   - `prisma studio` opens a browser viewer to verify all 5 tables (`users`, `tasks`, `notes`, `events`, `inspire_items`). Press `Ctrl + C` to close Studio.
+
+   **G. Verify Runtime Client (`backend/src/config/db.js`)**
+   Confirm `db.js` connects using the `@prisma/adapter-pg` driver adapter with your pooled runtime `DATABASE_URL`:
+   ```js
+   import "dotenv/config";
+   import { PrismaClient } from "@prisma/client";
+   import { PrismaPg } from "@prisma/adapter-pg";
+
+   const adapter = new PrismaPg({
+     connectionString: process.env.DATABASE_URL,
+   });
+
+   const prisma = new PrismaClient({ adapter });
+
+   export default prisma;
+   ```
+   Restart `npm run dev` whenever you modify `schema.prisma` and regenerate the client.
+
+   *(Git reminder: **Push** `prisma/schema.prisma`, `prisma/migrations/`, `prisma.config.ts`, and `src/config/db.js`. **Never push** `backend/.env`, `node_modules/@prisma/client`, or live DB exports.)*
 4. Start the Express backend server:
    ```bash
    npm run dev
