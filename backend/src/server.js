@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import authRoutes from "./routes/auth.routes.js";
+import cookieParser from "cookie-parser";
 
 if (!process.env.JWT_SECRET) {
   throw new Error("Missing JWT_SECRET in backend/.env");
@@ -18,7 +19,7 @@ app.use(
   })
 );
 app.use(express.json());
-
+app.use(cookieParser());
 // Check if the server is running
 app.get('/api/plansmart', (req, res) => {
   res.status(200).json({ status: 'ok', service: 'PlanSmart API' });

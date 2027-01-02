@@ -3,6 +3,24 @@ import jwt from "jsonwebtoken";
 import prisma from "../config/db.js";
 
 const SALT_ROUNDS = 10;
+export const AUTH_COOKIE_NAME = "plansmart_token";
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  path: "/",
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+};
+
+const setAuthCookie = (res, token) => {
+  res.cookie(AUTH_COOKIE_NAME, token, cookieOptions);
+};
+
+const clearAuthCookie = (res) => {
+  const { maxAge, ...clearOpts } = cookieOptions;
+  res.clearCookie(AUTH_COOKIE_NAME, clearOpts);
+};
 
 const publicUserSelect = {
   id: true,
@@ -31,6 +49,8 @@ export const register = async (req, res) => {
     });
 
     const token = signToken(user.id);
+    setAuthCookie(res, token);
+
     return res.status(201).json({ status: "success", token, user });
   } catch (error) {
     console.error("Register error:", error);
@@ -53,6 +73,8 @@ export const login = async (req, res) => {
     }
 
     const token = signToken(user.id);
+    setAuthCookie(res, token);
+
     const safeUser = {
       id: user.id,
       name: user.name,
@@ -68,6 +90,11 @@ export const login = async (req, res) => {
   }
 };
 
+export const logout = (req, res) => {
+  clearAuthCookie(res);
+  return res.status(200).json({ status: "success", message: "Signed out" });
+};
+
 export const getMe = async (req, res) => {
   try {
     const user = await prisma.user.findUnique({
@@ -76,6 +103,7 @@ export const getMe = async (req, res) => {
     });
 
     if (!user) {
+      clearAuthCookie(res);
       return res.status(401).json({ error: "User account no longer exists" });
     }
 
