@@ -16,7 +16,7 @@ enum TaskPriority {
 
 model User {
   id           String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  clerkUserId  String        @unique @map("clerk_user_id") @db.VarChar(255)
+  passwordHash String        @map("password_hash") @db.VarChar(255)
   name         String?       @db.VarChar(150)
   email        String        @unique @db.VarChar(255)
   avatarUrl    String?       @map("avatar_url") @db.Text

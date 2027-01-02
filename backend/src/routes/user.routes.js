@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { syncUser } from "../controllers/user.controller.js";
+import { syncUser } from "../controllers/auth.controller.js";
 import { validate } from "../middleware/validate.middleware.js";
 import { syncUserSchema } from "../validators/user.validator.js";
 
